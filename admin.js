@@ -182,6 +182,12 @@ function renderBookings() {
           data-id="${escapeHTML(item.id)}">
           แก้ไข
         </button>
+
+        <button class="action-button reject-button"
+          data-action="delete"
+          data-id="${escapeHTML(item.id)}">
+          ลบ
+        </button>
       </div>
     `;
 
@@ -406,7 +412,6 @@ async function saveBooking(id, button) {
   button.textContent = 'กำลังบันทึก...';
 
   try {
-    // บันทึกข้อมูลทั่วไปก่อน
     const { data, error } = await supabase
       .from('bookings')
       .update(payload)
@@ -419,7 +424,6 @@ async function saveBooking(id, button) {
       throw new Error('ไม่พบรายการจอง หรือไม่มีสิทธิ์แก้ไข');
     }
 
-    // เปลี่ยนสถานะผ่าน RPC
     const { error: statusError } = await supabase.rpc(
       'admin_update_booking_status',
       {
@@ -445,6 +449,60 @@ async function saveBooking(id, button) {
 
     button.disabled = false;
     button.textContent = 'บันทึก';
+  }
+}
+
+// DELETE BOOKING
+async function deleteBooking(id, button) {
+  const item = bookingsCache.find(
+    booking => String(booking.id) === String(id)
+  );
+
+  if (!item) {
+    alert('ไม่พบรายการจองนี้');
+    return;
+  }
+
+  const confirmed = confirm(
+    `ต้องการลบรายการจองนี้ใช่หรือไม่?\n\n` +
+    `รหัสจอง: ${item.booking_code}\n` +
+    `ผู้จอง: ${item.customer_name}\n` +
+    `สถานะ: ${statusLabels[item.status] || item.status}\n\n` +
+    `การลบนี้ไม่สามารถย้อนกลับได้`
+  );
+
+  if (!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = 'กำลังลบ...';
+
+  try {
+    const { data, error } = await supabase.rpc(
+      'admin_delete_booking',
+      {
+        p_booking_id: Number(id)
+      }
+    );
+
+    if (error) throw error;
+
+    dashboardMessage.textContent =
+      `ลบรายการ ${data} เรียบร้อยแล้ว`;
+
+    dashboardMessage.className = 'message';
+
+    await loadBookings();
+
+  } catch (error) {
+    console.error('Delete booking error:', error);
+
+    dashboardMessage.textContent =
+      'ลบไม่สำเร็จ: ' + error.message;
+
+    dashboardMessage.className = 'message error';
+
+    button.disabled = false;
+    button.textContent = 'ลบ';
   }
 }
 
@@ -480,6 +538,11 @@ bookingRows.addEventListener('click', async event => {
     ) return;
 
     await saveBooking(id, button);
+    return;
+  }
+
+  if (action === 'delete') {
+    await deleteBooking(id, button);
   }
 });
 
