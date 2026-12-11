@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#244b38">
+  <title>Admin | Singkarm Dormitory</title>
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="admin-shell">
+    <section id="login-view" class="login-card">
+      <a class="back-link" href="/">← กลับหน้าเว็บไซต์</a>
+      <div class="brand-mark">🌿</div>
+      <p class="eyebrow">SINGKARM DORMITORY</p>
+      <h1>เข้าสู่ระบบผู้ดูแล</h1>
+      <p class="muted">สำหรับเจ้าหน้าที่ที่ได้รับอนุญาตเท่านั้น</p>
+      <form id="login-form">
+        <label for="admin-email">อีเมล</label>
+        <input id="admin-email" type="email" autocomplete="username" required>
+        <label for="admin-password">รหัสผ่าน</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <p id="login-error" class="message error" role="alert"></p>
+        <button id="login-button" class="primary-button" type="submit">เข้าสู่ระบบ</button>
+      </form>
+    </section>
+
+    <section id="dashboard-view" class="dashboard" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SINGKARM DORMITORY</p>
+          <h1>จัดการรายการจอง</h1>
+          <p id="admin-email-label" class="muted"></p>
+        </div>
+        <div class="topbar-actions">
+          <a class="secondary-button" href="/">ดูหน้าเว็บไซต์</a>
+          <button id="logout-button" class="outline-button" type="button">ออกจากระบบ</button>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>คำขอทั้งหมด</span><strong id="stat-total">0</strong></article>
+        <article class="stat-card"><span>รอตรวจสอบ</span><strong id="stat-pending">0</strong></article>
+        <article class="stat-card"><span>ยืนยันแล้ว</span><strong id="stat-confirmed">0</strong></article>
+        <article class="stat-card"><span>ปฏิเสธแล้ว</span><strong id="stat-rejected">0</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h2>รายการจองห้องพัก</h2><p class="muted">ตรวจสอบรายละเอียดและดำเนินการคำขอ</p></div>
+          <button id="refresh-button" class="outline-button" type="button">↻ รีเฟรช</button>
+        </div>
+        <p id="dashboard-message" class="message" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>รหัสจอง</th><th>ผู้จอง</th><th>ห้อง</th><th>วันที่เข้าพัก</th><th>วันที่ออก</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+            <tbody id="booking-rows"><tr><td colspan="7" class="empty-cell">กำลังโหลดข้อมูล...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>

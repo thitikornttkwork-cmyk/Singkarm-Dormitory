@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singkarm Dormitory | หอพักสิงห์คาม</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">🌿</span>
+            <span>Singkarm <small>DORMITORY</small></span>
+        </a>
+
+        <nav>
+            <a href="#home">หน้าแรก</a>
+            <a href="#rooms">ห้องพัก</a>
+            <a href="#facilities">สิ่งอำนวยความสะดวก</a>
+            <a href="#contact">ติดต่อเรา</a>
+        </nav>
+
+        <a href="#rooms" class="nav-button">ดูห้องพัก</a>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">WELCOME TO SINGKARM DORMITORY</span>
+
+                <h1>
+                    พื้นที่พักผ่อน<br>
+                    ที่เรียกว่า <span>บ้าน</span>
+                </h1>
+
+                <p>
+                    สัมผัสบรรยากาศการพักอาศัยที่อบอุ่น
+                    สะดวกสบาย และเป็นกันเอง
+                    ที่หอพักสิงห์คาม
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#rooms" class="primary-button">ค้นหาห้องพัก</a>
+                    <a href="#contact" class="secondary-button">ติดต่อเรา</a>
+                </div>
+
+                <div class="hero-info">
+                    <div>
+                        <strong>8</strong>
+                        <span>ห้องพักทั้งหมด</span>
+                    </div>
+
+                    <div>
+                        <strong>2</strong>
+                        <span>ประเภทห้องพัก</span>
+                    </div>
+
+                    <div>
+                        <strong>12 ฿</strong>
+                        <span>ค่าไฟต่อหน่วย</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-card">
+                    <span>🌱</span>
+                    <h3>Live Comfortably</h3>
+                    <p>พักผ่อนอย่างสบายใจในทุกวัน</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="welcome section" id="facilities">
+            <div class="section-heading">
+                <span class="eyebrow">WHY SINGKARM</span>
+                <h2>ความสบายที่คุณเลือกได้</h2>
+                <p>สิ่งจำเป็นสำหรับการใช้ชีวิตประจำวัน ครบในที่เดียว</p>
+            </div>
+
+            <div class="facility-grid">
+
+                <article class="facility-card">
+                    <span>❄️</span>
+                    <h3>เครื่องปรับอากาศ</h3>
+                    <p>พักผ่อนเย็นสบาย</p>
+                </article>
+
+                <article class="facility-card">
+                    <span>🚿</span>
+                    <h3>เครื่องทำน้ำอุ่น</h3>
+                    <p>เติมความสบายในทุกวัน</p>
+                </article>
+
+                <article class="facility-card">
+                    <span>🛏️</span>
+                    <h3>เตียงนอน</h3>
+                    <p>พร้อมสำหรับการพักผ่อน</p>
+                </article>
+
+                <article class="facility-card">
+                    <span>🍪</span>
+                    <h3>ของว่าง</h3>
+                    <p>เติมความสุขเล็ก ๆ ระหว่างวัน</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <section class="rooms-section section" id="rooms">
+
+            <div class="section-heading">
+                <span class="eyebrow">OUR ROOMS</span>
+                <h2>เลือกห้องพักที่ใช่สำหรับคุณ</h2>
+                <p>ห้องพักสะอาด บรรยากาศอบอุ่น พร้อมให้คุณเข้ามาเป็นส่วนหนึ่ง</p>
+            </div>
+
+            
+<div class="availability-search">
+    <h3>ค้นหาห้องพักที่ว่าง</h3>
+    <p>เลือกวันที่เข้าพักและวันที่ออก เพื่อดูห้องที่ยังว่างในช่วงเวลานั้น</p>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="search-check-in">วันที่เข้าพัก</label>
+            <input type="date" id="search-check-in">
+        </div>
+
+        <div class="form-group">
+            <label for="search-check-out">วันที่ออก</label>
+            <input type="date" id="search-check-out">
+        </div>
+    </div>
+
+    <button type="button" id="search-availability" class="booking-submit">
+        ค้นหาห้องว่าง
+    </button>
+
+    <p id="availability-message" role="status"></p>
+</div>
+
+<div class="room-grid" id="room-list">
+    <p>กรุณาเลือกวันที่เข้าพักเพื่อค้นหาห้องว่าง</p>
+</div>
+
+
+            <p class="room-note">
+                * ราคาค่าเช่ารายเดือน ยังไม่รวมค่าไฟฟ้า 12 บาทต่อหน่วย
+            </p>
+
+        </section>
+
+
+        <section class="contact-section" id="contact">
+
+            <div>
+                <span class="eyebrow">CONTACT US</span>
+                <h2>สนใจห้องพักใช่ไหม?</h2>
+                <p>สอบถามรายละเอียดและนัดชมห้องพักได้เลย</p>
+            </div>
+
+            <div class="contact-details">
+                <p>
+                    <strong>LINE:</strong>
+                    <a
+                        href="https://line.me/R/ti/p/@987imukk"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="line-contact"
+                        style="color: #d7f0c9; font-weight: 500; text-decoration: underline;"
+                    >@987imukk 💬</a>
+                </p>
+                <p><strong>หอพัก:</strong> หอพักสิงห์คาม</p>
+                <p><strong>ค่าไฟ:</strong> 12 บาท / หน่วย</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOOKING MODAL -->
+
+    <div class="booking-overlay" id="booking-modal" hidden>
+
+        <div class="booking-modal">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-booking"
+                aria-label="ปิดหน้าต่าง"
+            >×</button>
+
+            <div id="booking-form-container">
+
+                <div class="booking-heading">
+                    <span class="eyebrow">ROOM RESERVATION</span>
+                    <h2>จองห้องพัก</h2>
+                    <p>กรอกข้อมูลเพื่อส่งคำขอจองห้องพัก</p>
+                </div>
+
+                <div class="selected-room-box">
+                    <div>
+                        <span class="selected-room-label">ห้องที่เลือก</span>
+                        <h3 id="selected-room-number">ห้อง -</h3>
+                    </div>
+
+                    <div class="selected-room-price">
+                        <strong id="selected-room-price">0</strong>
+                        <span>บาท / เดือน</span>
+                    </div>
+                </div>
+
+                <form id="booking-form">
+
+                    <div class="form-group">
+                        <label for="customer-name">ชื่อ–นามสกุล *</label>
+                        <input
+                            type="text"
+                            id="customer-name"
+                            name="customer_name"
+                            placeholder="กรอกชื่อและนามสกุล"
+                            maxlength="150"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-phone">เบอร์โทรศัพท์ *</label>
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            name="phone"
+                            placeholder="เช่น 0812345678"
+                            maxlength="20"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="customer-gender">เพศ *</label>
+                            <select id="customer-gender" name="gender" required>
+                                <option value="">เลือกเพศ</option>
+                                <option value="male">ชาย</option>
+                                <option value="female">หญิง</option>
+                                <option value="other">อื่น ๆ</option>
+                                <option value="prefer_not_to_say">ไม่ประสงค์ระบุ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guest-count">จำนวนผู้เข้าพัก *</label>
+                            <input
+                                type="number"
+                                id="guest-count"
+                                name="guest_count"
+                                min="1"
+                                max="20"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="check-in">วันที่เข้าพัก *</label>
+                            <input
+                                type="date"
+                                id="check-in"
+                                name="check_in"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="check-out">วันที่ออก *</label>
+                            <input
+                                type="date"
+                                id="check-out"
+                                name="check_out"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <p class="booking-notice">
+                        * การส่งคำขอจองยังไม่ถือว่าได้รับการยืนยัน
+                        ต้องรอเจ้าหน้าที่ตรวจสอบและอนุมัติก่อน
+                    </p>
+
+                    <p class="booking-error" id="booking-error" role="alert"></p>
+
+                    <button
+                        type="submit"
+                        class="booking-submit"
+                        id="booking-submit"
+                    >
+                        ส่งคำขอจองห้องพัก
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div class="booking-success" id="booking-success" hidden>
+
+                <div class="success-icon">✓</div>
+
+                <h2>ส่งคำขอจองสำเร็จ!</h2>
+
+                <p>
+                    ระบบได้รับคำขอจองของคุณแล้ว
+                    กรุณารอเจ้าหน้าที่ตรวจสอบ
+                </p>
+
+                <div class="booking-code-box">
+                    <span>รหัสการจองของคุณ</span>
+                    <strong id="success-booking-code">-</strong>
+                </div>
+
+                <p class="success-pending">
+                    สถานะ: รอการยืนยัน (Pending)
+                </p>
+
+                <button
+                    type="button"
+                    class="booking-submit"
+                    id="finish-booking"
+                >
+                    เสร็จสิ้น
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <p>© 2026 Singkarm Dormitory. All rights reserved.</p>
+        <p>พื้นที่พักผ่อนที่เรียกว่า บ้าน 🌿</p>
+    </footer>
+
+
+    <script type="module" src="/script.js"></script>
+
+</body>
+</html>
