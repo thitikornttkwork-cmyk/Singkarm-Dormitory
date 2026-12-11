@@ -337,6 +337,7 @@ a {
     display: block;
     object-fit: cover;
     object-position: center;
+    cursor: zoom-in;
     transition: transform .35s;
 }
 
@@ -353,6 +354,98 @@ a {
     color: var(--green-800);
     font-size: 17px;
     font-weight: 500;
+}
+
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 75px;
+    background: rgba(0, 0, 0, .94);
+    backdrop-filter: blur(5px);
+}
+
+.lightbox[hidden] {
+    display: none !important;
+}
+
+.lightbox > img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 50%;
+    font-size: 32px;
+    line-height: 1;
+    transition: background .2s;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, .3);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 12px;
+    font-size: 42px;
+    line-height: 1;
+    transition: background .2s;
+}
+
+.lightbox-nav:hover {
+    background: rgba(255, 255, 255, .3);
+}
+
+.lightbox-prev {
+    left: 18px;
+}
+
+.lightbox-next {
+    right: 18px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 14px;
+    background: rgba(0, 0, 0, .45);
+    padding: 6px 15px;
+    border-radius: 20px;
 }
 
 /* FACILITIES */
@@ -499,13 +592,6 @@ a {
     background-color: #e5e7eb;
     color: #6b7280;
     cursor: not-allowed;
-}
-
-.room-note {
-    margin-top: 26px;
-    color: #46594b;
-    font-size: 13px;
-    text-align: center;
 }
 
 /* AVAILABILITY SEARCH */
@@ -1075,6 +1161,43 @@ footer p {
     .form-row {
         grid-template-columns: 1fr;
         gap: 0;
+    }
+
+    /* LIGHTBOX MOBILE */
+
+    .lightbox {
+        padding: 65px 12px;
+    }
+
+    .lightbox > img {
+        max-width: 100%;
+        max-height: 78vh;
+    }
+
+    .lightbox-nav {
+        top: auto;
+        bottom: 12px;
+        transform: none;
+        width: 43px;
+        height: 43px;
+        font-size: 32px;
+    }
+
+    .lightbox-prev {
+        left: 18px;
+    }
+
+    .lightbox-next {
+        right: 18px;
+    }
+
+    .lightbox-counter {
+        bottom: 22px;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
     }
 }
 

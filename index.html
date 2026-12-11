@@ -285,6 +285,45 @@
     </main>
 
 
+    <!-- IMAGE LIGHTBOX -->
+
+    <div class="lightbox" id="image-lightbox" hidden>
+
+        <button
+            type="button"
+            class="lightbox-close"
+            id="lightbox-close"
+            aria-label="ปิดภาพ">
+            ×
+        </button>
+
+        <button
+            type="button"
+            class="lightbox-nav lightbox-prev"
+            id="lightbox-prev"
+            aria-label="รูปก่อนหน้า">
+            ‹
+        </button>
+
+        <img
+            id="lightbox-image"
+            src=""
+            alt="ภาพขยายหอพักสิงห์คาม"
+        >
+
+        <button
+            type="button"
+            class="lightbox-nav lightbox-next"
+            id="lightbox-next"
+            aria-label="รูปถัดไป">
+            ›
+        </button>
+
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+
+    </div>
+
+
     <!-- BOOKING MODAL -->
 
     <div class="booking-overlay" id="booking-modal" hidden>
@@ -464,6 +503,7 @@
 
 
     <script type="module" src="/script.js"></script>
+    <script src="/gallery.js" defer></script>
 
 </body>
 </html>
